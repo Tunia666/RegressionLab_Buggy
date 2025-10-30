@@ -4,13 +4,18 @@ namespace RegressionLab;
 
 public static class StringNormalizer
 {
-    // BUGS: сохраняет подчеркивания и строчные буквы, множественные разделители не сворачиваются.
+    // BUGS: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
     public static string NormalizeProductCode(string? raw)
     {
-        if (raw == null) return string.Empty;
+        if (string.IsNullOrWhiteSpace(raw))
+            return string.Empty;
+
         var s = raw.Trim();
-        // Bug: сохраняйте подчеркивания/символы, не используйте заглавные буквы
-        s = Regex.Replace(s, "\s+", "-");
-        return s;
+
+        s = Regex.Replace(s, @"[^A-Za-z0-9]+", "-");
+
+        s = s.Trim('-');
+
+        return s.ToUpperInvariant();
     }
 }
